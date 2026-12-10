@@ -1,11 +1,12 @@
 # Governor releases
 
-Download the Linux x86_64 preview from [GitHub Releases](https://github.com/patryk-zielinski93/governor-releases/releases).
-Each release contains the Governor archive, its SHA-256 checksum, a `manifest.json`, the standalone
-installer and a dependency audit. Releases from 0.0.0-preview.3 on target Ubuntu 26.04 LTS x86_64
-(glibc 2.43) and bundle their Node.js runtime; 0.0.0-preview.2 is the last release for Ubuntu
-24.04. Releases from 0.0.0-preview.2 on are immutable after publication. The `LATEST` file on this
-branch names the newest published release, including previews.
+Download the Linux x86_64 preview from
+[GitHub Releases](https://github.com/patryk-zielinski93/governor-releases/releases). Each release contains the Governor
+archive, its SHA-256 checksum, a `manifest.json`, the standalone installer and a dependency audit.
+Releases from 0.0.0-preview.3 on target Ubuntu 26.04 LTS x86_64 (glibc 2.43) and bundle their
+Node.js runtime; 0.0.0-preview.2 is the last release for Ubuntu 24.04. Releases from 0.0.0-preview.2
+on are immutable after publication. The `LATEST` file on this branch names the newest published
+release, including previews.
 
 ## Install the preview
 
@@ -24,8 +25,8 @@ bash install.sh --governor-only
 
 Without `--version` the installer reads `LATEST`; pass `--version 0.0.0-preview.3` to install an
 exact release. It downloads that release's `manifest.json` and archive over HTTPS, checks the
-archive's size and SHA-256 against the manifest before extracting it and activates the release
-under `~/.local/share/governor/` with the stable command `~/.local/bin/governor`. In an interactive
+archive's size and SHA-256 against the manifest before extracting it and activates the release under
+`~/.local/share/governor/` with the stable command `~/.local/bin/governor`. In an interactive
 terminal it offers a systemd user service; `--service` or `--no-service` choose explicitly and
 `--yes` accepts the defaults. User data stays in `~/.governor/`. The launcher listens on loopback by
 default. Install `curl` with `sudo apt install curl ca-certificates` when it is missing.
@@ -72,3 +73,27 @@ read -r digest _ < "$archive.sha256"
 launcher=$(bash install.sh --governor-only --version "$version" --archive "$archive" --sha256 "$digest")
 "$launcher"
 ```
+
+## Install governor-vm
+
+`governor-vm` creates the Governor development environment as a Lima virtual machine. Each release
+publishes it as `governor-vm-<version>.tar.gz` with its `.sha256` file and a standalone
+`install-governor-vm.sh`, under the same version and changelog as Governor. The installer needs
+Bash, `curl` and `tar`, installs into `~/.local/share/governor-vm/` and `~/.local/bin/governor-vm`,
+and never uses `sudo` or edits `PATH` or shell startup files. The archive digest is embedded in the
+installer; it detects corruption and a mismatched download, not a malicious release.
+
+```bash
+set -e
+version=$(curl -fsS https://raw.githubusercontent.com/patryk-zielinski93/governor-releases/main/LATEST)
+curl --fail --location --remote-name \
+  "https://github.com/patryk-zielinski93/governor-releases/releases/download/v$version/install-governor-vm.sh"
+bash install-governor-vm.sh
+```
+
+Run the same commands again to update to the newest release; `governor-vm --version` prints the
+installed version. `bash install-governor-vm.sh --uninstall` removes the wrapper and the installed
+copies (the Lima instance is removed separately with `limactl delete governor`).
+
+The [changelog](https://github.com/patryk-zielinski93/governor-releases/blob/main/CHANGELOG.md) lists the changes of every
+release.
