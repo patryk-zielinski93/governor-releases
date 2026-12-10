@@ -1,5 +1,22 @@
 # Changelog
 
+## 0.0.0-preview.7
+
+### Features
+
+- **agent-cli:** Configured MCP server records (125b98b)
+- **web:** Add the MCP servers Storybook proposal (2cdebb2)
+- **agent-cli:** Attach configured MCP servers (5d8e029)
+- **agent-cli:** Add MCP OAuth login and refresh (72992f7)
+- **agent-cli:** Mask and attribute MCP tool calls (180c7bc)
+- **agent-chat:** Record MCP calls and errors (b0768f1)
+- **agent-cli:** Wire MCP settings and history (2878ac4)
+
+### Fixes
+
+- **mcp:** Report start failures and harden OAuth (5afe2ab)
+- **grok:** Name nameless MCP calls and outputs (f4a8ad6)
+
 ## 0.0.0-preview.6
 
 ### Features
