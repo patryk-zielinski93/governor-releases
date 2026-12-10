@@ -1,5 +1,28 @@
 # Changelog
 
+## 0.0.0-preview.6
+
+### Features
+
+- **agent-chat:** Add kept-turn sign-in card copy (e61e492)
+- **agent-cli:** Classify sign-in failures (5db56aa)
+- **agent-chat:** Keep turns on sign-in expiry (bf594db)
+- **execution:** Wait for sign-in in Run Work (270db2f)
+- **web:** Show sign-in required Run waits (cedebb0)
+- **dev-env:** Qualify the ide route to Governor (1253372)
+- **agent-chat:** Collapse finished tool calls (ab1ae85)
+- **dev-env:** Guard ports and add base guides (6812757)
+
+### Fixes
+
+- **agent-chat:** Clean up subagent close (62bd87c)
+- **agent-chat:** Apply DEV-117 audit A findings (7cbbce0)
+- **agent-chat:** Finish turn if login start fails (6f2470f)
+- **chat:** Align activity with the conversation (83221d7)
+- **editor:** Keep files visible under ui zoom (f0edfd0)
+- **dev-env:** Arm derivation cleanup on use (d307750)
+- **dev-env:** Mark stackless instances at create (1f4ec1c)
+
 ## 0.0.0-preview.5
 
 ### Features
