@@ -1,17 +1,17 @@
 # Governor releases
 
-Download the Linux x86_64 preview from
-[GitHub Releases](https://github.com/patryk-zielinski93/governor-releases/releases). Each release contains the Governor
-archive, its SHA-256 checksum, a `manifest.json`, the standalone installer and a dependency audit.
-Releases from 0.0.0-preview.3 on target Ubuntu 26.04 LTS x86_64 (glibc 2.43) and bundle their
-Node.js runtime; 0.0.0-preview.2 is the last release for Ubuntu 24.04. Releases from 0.0.0-preview.2
-on are immutable after publication. The `LATEST` file on this branch names the newest published
-release, including previews.
+Download the Linux preview from [GitHub Releases](https://github.com/patryk-zielinski93/governor-releases/releases). Each
+release contains the Governor archives (`linux-x64` and `linux-arm64`), their SHA-256 checksums, a
+`manifest.json`, the standalone installer and a dependency audit. Releases from 0.0.0-preview.3 on
+target Ubuntu 26.04 LTS (glibc 2.43) on x86_64 and, from the first release that lists both targets,
+aarch64, and bundle their Node.js runtime; 0.0.0-preview.2 is the last release for Ubuntu 24.04.
+Releases from 0.0.0-preview.2 on are immutable after publication. The `LATEST` file on this branch
+names the newest published release, including previews.
 
 ## Install the preview
 
-On Ubuntu 26.04 x86_64 with Bash, `curl` and `ca-certificates`, download the installer of the newest
-release and run it:
+On Ubuntu 26.04 x86_64 or aarch64 with Bash, `curl` and `ca-certificates`, download the installer of
+the newest release and run it:
 
 ```bash
 set -e
@@ -24,12 +24,14 @@ bash install.sh --governor-only
 ```
 
 Without `--version` the installer reads `LATEST`; pass `--version 0.0.0-preview.3` to install an
-exact release. It downloads that release's `manifest.json` and archive over HTTPS, checks the
-archive's size and SHA-256 against the manifest before extracting it and activates the release under
-`~/.local/share/governor/` with the stable command `~/.local/bin/governor`. In an interactive
-terminal it offers a systemd user service; `--service` or `--no-service` choose explicitly and
-`--yes` accepts the defaults. User data stays in `~/.governor/`. The launcher listens on loopback by
-default. Install `curl` with `sudo apt install curl ca-certificates` when it is missing.
+exact release. It selects the archive of the host's architecture from `uname -m` (`x86_64` or
+`aarch64`; other hosts are refused), downloads that release's `manifest.json` and archive over
+HTTPS, checks the archive's size and SHA-256 against the manifest before extracting it and activates
+the release under `~/.local/share/governor/` with the stable command `~/.local/bin/governor`. In an
+interactive terminal it offers a systemd user service; `--service` or `--no-service` choose
+explicitly and `--yes` accepts the defaults. User data stays in `~/.governor/`. The launcher listens
+on loopback by default. Install `curl` with `sudo apt install curl ca-certificates` when it is
+missing.
 
 Running the installer again upgrades to the newest release. Before an upgrade that applies new
 database migrations it keeps one copy of the database. Other commands:
