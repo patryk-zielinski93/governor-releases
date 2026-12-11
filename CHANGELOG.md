@@ -1,5 +1,32 @@
 # Changelog
 
+## 0.0.0-preview.8
+
+### Features
+
+- **release:** Select installer target by host (683687e)
+- **release:** Add the linux-arm64 target (ad7a8a3)
+- **vm:** Add the Apple Silicon vz guest profile (5f54437)
+- **vm:** Install host tools via Homebrew on macOS (46fa50a)
+- **vm:** Trust a corporate CA in the guest (79aca58)
+
+### Fixes
+
+- **web-e2e:** Restore Storybook lint checks (9822957)
+- **server-e2e:** Wait for Run reexecution targets (6090775)
+- **dev-env:** Keep the Cockpit login from Homepage (923f29b)
+- **dev-env:** Restore Cockpit login at every boot (e353be9)
+- **kanban:** Keep the end card visible (9e22f7c)
+- **sdk:** Align zod with declaration producer (700b380)
+- **release:** Allow slow codex check under QEMU (799489f)
+- **release:** Hint --governor-only only locally (0c14d44)
+- **release:** Resolve smoke exe under QEMU (6734908)
+- **release:** Recognize Governor under QEMU (c981ab1)
+- **terminal:** Wait longer for a slow host start (f9ea738)
+- **vm:** Reconnect shell and tighten mac guard (ebc0398)
+- **vm:** Refuse unknown limactl words in mac guard (85ff8ea)
+- **vm:** Keep nss in the macOS mkcert hint (17c8329)
+
 ## 0.0.0-preview.7
 
 ### Features
