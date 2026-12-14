@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.0.0-preview.10
+
+### Fixes
+
+- **release:** Retry transient installer failures (d886212)
+- **agent-cli:** Keep Smart Auto catalogs usable (8060a78)
+
 ## 0.0.0-preview.9
 
 ### Features
